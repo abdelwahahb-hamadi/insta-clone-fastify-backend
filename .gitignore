@@ -52,6 +52,9 @@ profile-*
 .vscode
 *code-workspace
 
+database.db
+
+
 # clinic
 profile*
 *clinic*

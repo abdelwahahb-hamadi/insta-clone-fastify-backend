@@ -1,9 +1,20 @@
-import { FastifyInstance } from "fastify";
+import type { FastifyInstance } from "fastify"
+import { CreatePostDto } from "./posts.types"
 
-export function getAllPosts(app: FastifyInstance) {
-  return app.transactions.posts.getAll();
+const postsService = (fastify: FastifyInstance) => {
+  return {
+    create: async (postData: CreatePostDto) => {
+      fastify.log.info(`Creating a new post`)
+      const post = fastify.transactions.posts.create(postData)
+      return post
+    },
+
+    getAll: async () => {
+      fastify.log.info(`Getting all posts`)
+      const posts = fastify.transactions.posts.getAll()
+      return posts
+    },
+  }
 }
 
-export function createPost(app: FastifyInstance, data: any) {
-  return app.transactions.posts.create(data);
-}
+export { postsService }

@@ -1,6 +1,15 @@
-import { FastifyInstance } from "fastify";
-import { Reel } from "./reels.types";
+import type { FastifyInstance } from "fastify"
 
-export function getAllReels(app: FastifyInstance): Reel[] {
-  return app.transactions.reels.getAll();
+const reelsService = (fastify: FastifyInstance) => {
+  return {
+    getAll: async () => {
+      fastify.log.info("Getting all reels")
+
+      const reels = fastify.transactions.reels.getAll()
+
+      return reels
+    },
+  }
 }
+
+export { reelsService }

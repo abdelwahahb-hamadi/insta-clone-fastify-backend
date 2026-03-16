@@ -1,8 +1,14 @@
-import { FastifyInstance } from "fastify";
+import type { FastifyInstance, FastifyPluginAsync } from "fastify"
+import { reelsService } from "./reels.service"
 
-export async function reelsRoutes(app: FastifyInstance) {
-  app.get("/reels/grid", async () => {
-    const reels = app.transactions.reels.getAll();
-    return reels;
-  });
+const reelsRoutes: FastifyPluginAsync = async (fastify: FastifyInstance) => {
+  const service = reelsService(fastify)
+
+  fastify.get("/reels/grid", async (request, reply) => {
+    const reels = await service.getAll()
+
+    return reply.code(200).send(reels)
+  })
 }
+
+export { reelsRoutes }

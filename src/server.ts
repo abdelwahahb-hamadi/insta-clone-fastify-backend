@@ -1,27 +1,24 @@
-import Fastify from "fastify";
-import { databasePlugin } from "./core/database/database.plugin";
-import { postsRoutes } from "./modules/posts/posts.routes";
+import Fastify from "fastify"
+import { databasePlugin } from "./core/database/database.plugin"
+import { postsRoutes } from "./modules/posts/posts.routes"
+import { taggedRoutes } from "./modules/tagged/tagged.routes"
 
-const fastify = Fastify({
+const server = Fastify({
   logger: true,
-});
+})
 
-// Register our database plugin
-fastify.register(databasePlugin);
+server.register(databasePlugin)
+server.register(postsRoutes)
+server.register(taggedRoutes)
 
-// Register our new posts routes
-fastify.register(postsRoutes);
-
-// Declare a default route
-fastify.get("/", function (request, reply) {
-  reply.send({ hello: "world" });
-});
-
-const port = 3000;
-
-fastify.listen({ port }, function (err, address) {
-  if (err) {
-    fastify.log.error(err);
-    process.exit(1);
+const start = async () => {
+  try {
+    await server.listen({ port: 3000 })
+    console.log("🚀 Server is now listening on http://127.0.0.1:3000")
+  } catch (err) {
+    server.log.error(err)
+    process.exit(1)
   }
-});
+}
+
+start()

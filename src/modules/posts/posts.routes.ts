@@ -1,16 +1,20 @@
-import type { FastifyInstance, FastifyPluginAsync } from "fastify";
-import { postsService } from "./posts.service";
-import { CreatePostDto } from "./posts.types";
+import type { FastifyInstance, FastifyPluginAsync } from "fastify"
+import { postsService } from "./posts.service"
 
 const postsRoutes: FastifyPluginAsync = async (fastify: FastifyInstance) => {
-  const service = postsService(fastify);
+  const service = postsService(fastify)
 
-  fastify.post<{ Body: CreatePostDto }>("/posts", async (request, reply) => {
-    const newPost = await service.create(request.body);
+  fastify.post("/posts", async (request, reply) => {
+    const newPost = await service.create(request.body as any)
 
-    // Return a 201 Created status code with the new post object
-    return reply.code(201).send(newPost);
-  });
-};
+    return reply.code(201).send(newPost)
+  })
 
-export { postsRoutes };
+  fastify.get("/posts", async (request, reply) => {
+    const posts = await service.getAll()
+
+    return reply.code(200).send(posts)
+  })
+}
+
+export { postsRoutes }
